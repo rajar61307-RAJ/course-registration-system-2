@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration System</title>
+    <style>
+        *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eaf1ff,#f7f9fc);color:#243047}
+        .container{max-width:650px;margin:45px auto;padding:30px;background:#fff;border-radius:16px;box-shadow:0 8px 28px #1c37601a}
+        h1{margin-top:0;color:#244a83;text-align:center}.intro{text-align:center;color:#667085;margin-bottom:25px}
+        label{display:block;font-weight:600;margin:15px 0 7px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+        input:focus,select:focus{outline:2px solid #9bbcf0;border-color:#477ac4}
+        button{width:100%;margin-top:22px;padding:13px;background:#2459a6;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+        button:hover{background:#194783}.links{text-align:center;margin-top:20px}.links a{color:#2459a6;text-decoration:none}
+        .error{background:#fff0f0;color:#b42318;padding:10px;border-radius:7px}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Course Registration</h1>
+    <p class="intro">Enter your details and choose the course you want to study.</p>
+    <p id="error" class="error" hidden></p>
+    <form action="register" method="post">
+        <label for="studentName">Student Name</label>
+        <input id="studentName" name="studentName" type="text" maxlength="80" required>
+
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" type="text" maxlength="30" required>
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" maxlength="120" required>
+
+        <label for="course">Select Course</label>
+        <select id="course" name="course" required>
+            <option value="">-- Choose a course --</option>
+            <option>Java Programming</option>
+            <option>Python Programming</option>
+            <option>Web Development</option>
+            <option>Database Management</option>
+            <option>Cloud Computing</option>
+            <option>Data Structures</option>
+        </select>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+    <div class="links"><a href="registrations">View All Registrations</a></div>
+</div>
+<script>
+    const params = new URLSearchParams(location.search);
+    if (params.has('error')) {
+        const box = document.getElementById('error');
+        box.textContent = params.get('error');
+        box.hidden = false;
+    }
+</script>
+</body>
+</html>
